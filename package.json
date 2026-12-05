@@ -7,13 +7,12 @@
     "test": "test"
   },
   "devDependencies": {
-    "is-circular": "github:tjmehta/is-circular#v1.0.1",
-    "jest": "^23.2.0",
-    "matcha": "^0.7.0",
-    "standard": "^11.0.1"
+    "jest": "^30.5.2",
+    "standard": "^17.1.2",
+    "typescript": "^7.0.2"
   },
   "scripts": {
-    "benchmark": "matcha benchmark/*",
+    "benchmark": "node benchmark/is-circular.benchmark.js",
     "test": "jest --coverage",
     "test-watch": "nodemon -x npm test",
     "lint": "standard",

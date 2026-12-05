@@ -1,35 +1,30 @@
-/* global suite, bench */
+// Run with `npm run benchmark`
+const isCircular = require('../index')
 
 const obj = {
   a: {
-    a: {a: 1, b: 2, c: 3},
-    b: {a: 1, b: 2, c: 3},
-    c: {a: 1, b: 2, c: 3}
+    a: { a: 1, b: 2, c: 3 },
+    b: { a: 1, b: 2, c: 3 },
+    c: { a: 1, b: 2, c: 3 }
   },
   b: {
-    a: {a: 1, b: 2, c: 3},
-    b: {a: 1, b: 2, c: 3},
-    c: {a: 1, b: 2, c: 3}
+    a: { a: 1, b: 2, c: 3 },
+    b: { a: 1, b: 2, c: 3 },
+    c: { a: 1, b: 2, c: 3 }
   },
   c: {
-    a: {a: 1, b: 2, c: 3},
-    b: {a: 1, b: 2, c: 3},
-    c: {a: 1, b: 2, c: 3}
+    a: { a: 1, b: 2, c: 3 },
+    b: { a: 1, b: 2, c: 3 },
+    c: { a: 1, b: 2, c: 3 }
   }
 }
 
-suite('Current', function () {
-  const isCircular = require('../index')
+const iterations = 1e6
 
-  bench('isCircular', function () {
-    isCircular(obj)
-  })
-})
+for (let i = 0; i < 1e4; i++) isCircular(obj) // warm up
 
-suite('Old', function () {
-  const isCircular = require('is-circular')
+const start = process.hrtime.bigint()
+for (let i = 0; i < iterations; i++) isCircular(obj)
+const seconds = Number(process.hrtime.bigint() - start) / 1e9
 
-  bench('isCircular', function () {
-    isCircular(obj)
-  })
-})
+console.log(`isCircular x ${Math.round(iterations / seconds).toLocaleString()} ops/sec`)
