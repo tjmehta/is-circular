@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "module": "nodenext",
+    "strict": true,
+    "noEmit": true,
+    "types": []
+  },
+  "files": ["usage.ts", "usage-esm.mts"]
+}
